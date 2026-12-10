@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>julie-nguyen-portfolio</title>
+  <style>
+    :root {
+      --bg-window: #1e1e1e;
+      --bg-sidebar: #252526;
+      --bg-tab-inactive: #2d2d2d;
+      --bg-tab-active: #1e1e1e;
+      --bg-card: #252526;
+      --bg-card-hover: #2a2d2e;
+      --border: #333333;
+      --text-main: #d4d4d4;
+      --text-muted: #858585;
+      --text-line-num: #6e7681;
+      --accent-blue: #569cd6;
+      --accent-teal: #4ec9b0;
+      --accent-yellow: #dcdcaa;
+      --accent-orange: #ce9178;
+      --accent-purple: #c586c0;
+      --accent-green: #6a9955;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background-color: #121212;
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .ide-window {
+      width: 100%;
+      max-width: 1040px;
+      background-color: var(--bg-window);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Title Bar */
+    .title-bar {
+      background-color: #323233;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: #cccccc;
+      user-select: none;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 600px;
+    }
+
+    /* Narrow Sidebar (165px, no "Explorer" header) */
+    .sidebar {
+      width: 165px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 0.45rem 0;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .folder-title {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0.25rem 0.5rem;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      color: #cccccc;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .folder-title:hover {
+      color: #ffffff;
+    }
+
+    .folder-chevron {
+      display: inline-block;
+      transition: transform 0.15s ease;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar.collapsed .folder-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .sidebar.collapsed .file-list {
+      display: none;
+    }
+
+    .file-list {
+      list-style: none;
+      margin-top: 0.2rem;
+    }
+
+    .file-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.5rem 0.3rem 0.85rem;
+      color: var(--text-main);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .file-list a:hover {
+      background-color: #2a2d2e;
+    }
+
+    .file-list a.active {
+      background-color: #37373d;
+      color: #ffffff;
+    }
+
+    .file-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .icon-home { color: var(--accent-blue); }
+    .icon-doc { color: var(--accent-yellow); }
+    .icon-email { color: var(--accent-teal); }
+
+    /* Editor Pane */
+    .editor-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .tabs-bar {
+      display: flex;
+      background-color: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      background-color: var(--bg-tab-inactive);
+      border-right: 1px solid var(--border);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .tab:hover {
+      color: var(--text-main);
+    }
+
+    .tab.active {
+      background-color: var(--bg-tab-active);
+      color: #ffffff;
+      border-top: 2px solid var(--accent-blue);
+    }
+
+    .breadcrumb {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid #2b2b2b;
+    }
+
+    /* Code Canvas & Continuous Gutter Grid (1-8) */
+    .editor-content {
+      padding: 1.35rem 1.25rem 2.25rem 0.75rem;
+      overflow-y: auto;
+    }
+
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1.15rem 1fr;
+      column-gap: 0.45rem;
+      row-gap: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .line-num {
+      color: var(--text-line-num);
+      text-align: right;
+      user-select: none;
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    .line-num.align-heading {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      height: 1.9575rem;
+      line-height: 1;
+      padding-top: 0;
+    }
+
+    .line-num.align-box {
+      line-height: 1;
+      padding-top: 0.15rem;
+    }
+
+    .line-num.section-top {
+      margin-top: 1.15rem;
+      padding-top: 1.3rem;
+      box-sizing: content-box;
+    }
+
+    .comment {
+      color: var(--accent-green);
+      font-style: italic;
+      font-size: 0.86rem;
+    }
+
+    .keyword {
+      color: var(--accent-blue);
+    }
+
+    h1.code-heading {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .bio-text {
+      color: var(--text-main);
+      max-width: 66ch;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Zero-layout-shift Typing Animation for "bioinformatics" */
+    .typed-wrapper {
+      display: inline-flex;
+      align-items: baseline;
+      position: relative;
+      color: var(--accent-teal);
+      font-weight: 600;
+      min-width: calc(14ch + 4px);
+    }
+
+    .typed-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background-color: var(--accent-blue);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: ideBlink 0.9s steps(2, start) infinite;
+    }
+
+    @keyframes ideBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Section Header */
+    .section-divider {
+      border-top: 1px solid var(--border);
+      padding-top: 1.3rem;
+      margin-top: 1.15rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      margin: 0 0 0.25rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Full-Card Clickable Portfolio Links */
+    .clip-card {
+      display: block;
+      text-decoration: none;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-teal);
+      border-radius: 4px;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 0.2rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .clip-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .clip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .clip-tag {
+      color: var(--accent-purple);
+    }
+
+    .clip-meta {
+      color: var(--text-muted);
+    }
+
+    .clip-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      margin-bottom: 0.45rem;
+    }
+
+    .clip-card p {
+      font-size: 0.86rem;
+      color: #cccccc;
+      line-height: 1.6;
+    }
+
+    /* Contact Txt Box (No Inner Line Numbers) */
+    .txt-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.95rem 1.2rem;
+      font-size: 0.88rem;
+    }
+
+    .txt-row {
+      display: flex;
+      align-items: center;
+      padding: 0.28rem 0;
+    }
+
+    .txt-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .contact-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-teal);
+      flex-shrink: 0;
+    }
+
+    .txt-row a {
+      color: var(--accent-orange);
+      text-decoration: none;
+    }
+
+    .txt-row a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      .workspace {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .file-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        padding: 0 0.5rem;
+      }
+      .sidebar.collapsed .file-list {
+        display: none;
+      }
+      .file-list a {
+        padding: 0.3rem 0.65rem;
+        border-radius: 4px;
+      }
+      body {
+        padding: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ide-window">
+    <!-- Top Window Title Bar -->
+    <div class="title-bar">
+      <div>julie-nguyen-portfolio</div>
+    </div>
+
+    <!-- Main IDE Workspace -->
+    <div class="workspace">
+      <!-- Narrow Left Sidebar (No "Explorer" Header) -->
+      <aside class="sidebar" id="sidebar">
+        <button type="button" class="folder-title" id="folder-toggle" aria-expanded="true" title="Toggle Folder">
+          <span class="folder-chevron">&#9662;</span>
+          <span>julie-nguyen</span>
+        </button>
+        <ul class="file-list">
+          <li>
+            <a href="index.html" class="nav-link active">
+              <svg class="file-icon icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5Z"></path>
+              </svg>
+              README.md
+            </a>
+          </li>
+          <li>
+            <a href="portfolio.html" class="nav-link">
+              <svg class="file-icon icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              portfolio.json
+            </a>
+          </li>
+          <li>
+            <a href="contact.html" class="nav-link">
+              <svg class="file-icon icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              contact-me.txt
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Editor Pane -->
+      <div class="editor-area">
+        <!-- Open Editor Tabs -->
+        <div class="tabs-bar">
+          <a href="index.html" class="tab nav-link active">
+            <svg class="file-icon icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5Z"></path>
+            </svg>
+            README.md
+          </a>
+          <a href="portfolio.html" class="tab nav-link">
+            <svg class="file-icon icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            portfolio.json
+          </a>
+          <a href="contact.html" class="tab nav-link">
+            <svg class="file-icon icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            contact-me.txt
+          </a>
+        </div>
+
+        <div class="breadcrumb">
+          julie-nguyen-portfolio &rsaquo; README.md
+        </div>
+
+        <!-- Main Code Content -->
+        <div class="editor-content" id="about">
+          <div class="code-grid">
+            <!-- Line 1 -->
+            <div class="line-num">1</div>
+            <div><span class="comment">// Freelance Science Writer &bull; Bioinformatics &amp; BioTech</span></div>
+
+            <!-- Line 2 -->
+            <div class="line-num align-heading">2</div>
+            <div><h1 class="code-heading"><span class="keyword">#</span> Julie Nguyen</h1></div>
+
+            <!-- Line 3 -->
+            <div class="line-num">3</div>
+            <div>
+              <p class="bio-text">
+                Freelance science writer translating complex biomedical and <span class="typed-wrapper" aria-label="bioinformatics"><span id="typed-word"></span><span class="typed-cursor" aria-hidden="true"></span></span> research into clear, publication-ready narratives, white papers, and technical content.
+              </p>
+            </div>
+
+            <!-- Line 4: Selected Works Heading -->
+            <div class="line-num align-heading section-top" id="portfolio">4</div>
+            <div class="section-divider">
+              <h2 class="section-title">
+                <span class="keyword">#</span> Selected Works
+              </h2>
+            </div>
+
+            <!-- Line 5: Full-Card Clickable Portfolio Card 1 -->
+            <div class="line-num align-box">5</div>
+            <a class="clip-card" href="https://bioturing.com/blog/cell-type-prediction-via-metareference/" target="_blank" rel="noopener noreferrer">
+              <div class="clip-header">
+                <span class="clip-tag">@bioinformatics // blog-post</span>
+                <span class="clip-meta">BioTuring &bull; July 2025</span>
+              </div>
+              <h3>Cell Type Prediction via MetaReference</h3>
+              <p>
+                A technical breakdown of an in-house cell-type annotation tool named "MetaReference".
+              </p>
+            </a>
+
+            <!-- Line 6: Full-Card Clickable Portfolio Card 2 -->
+            <div class="line-num align-box">6</div>
+            <a class="clip-card" href="https://www.youtube.com/watch?v=7X5tyV51p7Q" target="_blank" rel="noopener noreferrer">
+              <div class="clip-header">
+                <span class="clip-tag">@bioinformatics // webinar</span>
+                <span class="clip-meta">BioTuring &bull; May 2026</span>
+              </div>
+              <h3>10x Genomics Atera &amp; Image Alignment on SpatialX</h3>
+              <p>
+                Complete walkthrough of the end-to-end workflow, including image co-registration, for Atera data on SpatialX.
+              </p>
+            </a>
+
+            <!-- Line 7: Contact Me Heading -->
+            <div class="line-num align-heading section-top" id="contact">7</div>
+            <div class="section-divider">
+              <h2 class="section-title">
+                <span class="keyword">#</span> Contact Me
+              </h2>
+            </div>
+
+            <!-- Line 8: Contact Txt Box -->
+            <div class="line-num align-box">8</div>
+            <div class="txt-box">
+              <div class="txt-row">
+                <span class="txt-contact-item">
+                  <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                  <a href="mailto:julie.nguyen@example.com">julie.nguyen@example.com</a>
+                </span>
+              </div>
+              <div class="txt-row">
+                <span class="txt-contact-item">
+                  <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                  </svg>
+                  <a href="https://www.linkedin.com/in/julienguyen" target="_blank" rel="noopener noreferrer">linkedin.com/in/julienguyen</a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Collapsible sidebar folder toggle
+      const sidebar = document.getElementById("sidebar");
+      const folderToggle = document.getElementById("folder-toggle");
+      if (sidebar && folderToggle) {
+        folderToggle.addEventListener("click", () => {
+          const isCollapsed = sidebar.classList.toggle("collapsed");
+          folderToggle.setAttribute("aria-expanded", String(!isCollapsed));
+        });
+      }
+
+      // Realistic zero-layout-shift typing effect for "bioinformatics"
+      const targetEl = document.getElementById("typed-word");
+      if (!targetEl) return;
+
+      const word = "bioinformatics";
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function tick() {
+        if (!isDeleting) {
+          charIndex++;
+          targetEl.textContent = word.slice(0, charIndex);
+
+          if (charIndex === word.length) {
+            isDeleting = true;
+            setTimeout(tick, 3400);
+            return;
+          }
+          const typeDelay = 65 + Math.floor(Math.random() * 60);
+          setTimeout(tick, typeDelay);
+        } else {
+          charIndex--;
+          targetEl.textContent = word.slice(0, charIndex);
+
+          if (charIndex === 0) {
+            isDeleting = false;
+            setTimeout(tick, 450);
+            return;
+          }
+          setTimeout(tick, 45);
+        }
+      }
+
+      setTimeout(tick, 350);
+    });
+  </script>
+</body>
+</html>
