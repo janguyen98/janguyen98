@@ -1,5 +1,13 @@
-## Hi there 👋
+## Hi, I'm Julie
 
+Julie Nguyen is a freelance science writer specializing in bioinformatics, writing about the intersection of biology and technology. Through her experience as a product manager, she delivers the complete dossier for  product launches: from technical documentation to webinar production. Her penchant for transforming niche topics into accessible bites for curious minds is what drives her educational content.
+
+## I don't bite
+I'm open to projects!
+
+https://www.linkedin.com/in/julie-nguyen-060/
+
+annjulienguyen@gmail.com
 <!--
 **janguyen98/janguyen98** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
