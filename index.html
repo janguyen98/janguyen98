@@ -108,6 +108,7 @@
       text-overflow: ellipsis;
     }
 
+    /*
     .folder-title:hover {
       color: #ffffff;
     }
@@ -126,6 +127,8 @@
     .sidebar.collapsed .file-list {
       display: none;
     }
+
+    */
 
     .file-list {
       list-style: none;
@@ -250,6 +253,7 @@
       box-sizing: content-box;
     }
 
+    /* Freelance Science Writer header */
     .comment {
       color: var(--accent-green);
       font-style: italic;
@@ -270,12 +274,12 @@
 
     .bio-text {
       color: var(--text-main);
-      max-width: 66ch;
+      /*max-width: 66ch;*/
       margin: 0;
       line-height: 1.65;
     }
 
-    /* Zero-layout-shift Typing Animation for "bioinformatics" */
+    /* Typing animation for "bioinformatics" */
     .typed-wrapper {
       display: inline-flex;
       align-items: baseline;
@@ -319,7 +323,7 @@
       gap: 0.5rem;
     }
 
-    /* Full-Card Clickable Portfolio Links */
+    /* Clickable portfolio cards */
     .clip-card {
       display: block;
       text-decoration: none;
@@ -370,7 +374,7 @@
       line-height: 1.6;
     }
 
-    /* Contact Txt Box (No Inner Line Numbers) */
+    /* Contact card */
     .txt-box {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
@@ -411,6 +415,12 @@
       .workspace {
         flex-direction: column;
       }
+
+      .sidebar {
+        display: none;
+      }
+      
+      /*
       .sidebar {
         width: 100%;
         border-right: none;
@@ -432,6 +442,8 @@
       body {
         padding: 0.5rem;
       }
+
+      */
     }
   </style>
 </head>
@@ -444,7 +456,7 @@
 
     <!-- Main IDE Workspace -->
     <div class="workspace">
-      <!-- Narrow Left Sidebar (No "Explorer" Header) -->
+      <!-- Left sidebar -->
       <aside class="sidebar" id="sidebar">
         <button type="button" class="folder-title" id="folder-toggle" aria-expanded="true" title="Toggle Folder">
           <span class="folder-chevron">&#9662;</span>
@@ -484,7 +496,7 @@
 
       <!-- Editor Pane -->
       <div class="editor-area">
-        <!-- Open Editor Tabs -->
+        <!-- Editor Tabs -->
         <div class="tabs-bar">
           <a href="index.html" class="tab nav-link active">
             <svg class="file-icon icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -511,7 +523,7 @@
         </div>
 
         <div class="breadcrumb">
-          julie-nguyen-portfolio &rsaquo; README.md
+          julie-nguyen &rsaquo; README.md
         </div>
 
         <!-- Main Code Content -->
@@ -529,7 +541,8 @@
             <div class="line-num">3</div>
             <div>
               <p class="bio-text">
-                Freelance science writer specializing in <span class="typed-wrapper" aria-label="bioinformatics"><span id="typed-word"></span><span class="typed-cursor" aria-hidden="true"></span></span> , writing about the intersection of biology and technology. Through her experience as a product manager, she delivers the complete dossier for product launches: from technical documentation to webinar production. Her penchant for transforming niche topics into accessible bites for curious minds is what drives her educational content.
+                Freelance science writer specializing in <span class="typed-wrapper" aria-label="bioinformatics"><span id="typed-word"></span><span class="typed-cursor" aria-hidden="true"></span></span> and biotech. 
+                Through her experience as a product manager, she delivers the complete dossier for product launches: from <span style="color: var(--accent-orange);">technical documentation</span> to <span style="color: var(--accent-purple);">webinar production</span>. Her penchant for transforming niche topics into accessible bites for curious minds is what drives her educational content.
               </p>
             </div>
 
@@ -541,11 +554,24 @@
               </h2>
             </div>
 
-            <!-- Line 5: Full-Card Clickable Portfolio Card 1 -->
+            <!-- Line 5: 10x Genomics Atera & Image Alignment on SpatialX -->
             <div class="line-num align-box">5</div>
+            <a class="clip-card" href="https://www.youtube.com/watch?v=7X5tyV51p7Q" target="_blank" rel="noopener noreferrer">
+              <div class="clip-header">
+                <span class="clip-tag">@spatial // webinar</span>
+                <span class="clip-meta">BioTuring &bull; May 2026</span>
+              </div>
+              <h3>10x Genomics Atera &amp; Image Alignment on SpatialX</h3>
+              <p>
+                Complete walkthrough of the end-to-end workflow (including image co-registration) for Atera data on SpatialX.
+              </p>
+            </a>
+
+            <!-- Line 6: Cell Type Prediction via MetaReference -->
+            <div class="line-num align-box">6</div>
             <a class="clip-card" href="https://bioturing.com/blog/cell-type-prediction-via-metareference/" target="_blank" rel="noopener noreferrer">
               <div class="clip-header">
-                <span class="clip-tag">@bioinformatics // blog-post</span>
+                <span class="clip-tag">@single-cell // blog</span>
                 <span class="clip-meta">BioTuring &bull; July 2025</span>
               </div>
               <h3>Cell Type Prediction via MetaReference</h3>
@@ -554,18 +580,6 @@
               </p>
             </a>
 
-            <!-- Line 6: Full-Card Clickable Portfolio Card 2 -->
-            <div class="line-num align-box">6</div>
-            <a class="clip-card" href="https://www.youtube.com/watch?v=7X5tyV51p7Q" target="_blank" rel="noopener noreferrer">
-              <div class="clip-header">
-                <span class="clip-tag">@bioinformatics // webinar</span>
-                <span class="clip-meta">BioTuring &bull; May 2026</span>
-              </div>
-              <h3>10x Genomics Atera &amp; Image Alignment on SpatialX</h3>
-              <p>
-                Complete walkthrough of the end-to-end workflow, including image co-registration, for Atera data on SpatialX.
-              </p>
-            </a>
 
             <!-- Line 7: Contact Me Heading -->
             <div class="line-num align-heading section-top" id="contact">7</div>
@@ -575,7 +589,7 @@
               </h2>
             </div>
 
-            <!-- Line 8: Contact Txt Box -->
+            <!-- Line 8: Contact card -->
             <div class="line-num align-box">8</div>
             <div class="txt-box">
               <div class="txt-row">
@@ -584,7 +598,7 @@
                     <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                   </svg>
-                  <a href="mailto:julie.nguyen@example.com">julie.nguyen@example.com</a>
+                  <a href="mailto:annjulienguyen@gmail.com">annjulienguyen@gmail.com</a>
                 </span>
               </div>
               <div class="txt-row">
@@ -592,7 +606,7 @@
                   <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
                   </svg>
-                  <a href="https://www.linkedin.com/in/julienguyen" target="_blank" rel="noopener noreferrer">linkedin.com/in/julienguyen</a>
+                  <a href="https://www.linkedin.com/in/julie-nguyen-060" target="_blank" rel="noopener noreferrer">linkedin.com/in/julie-nguyen-060</a>
                 </span>
               </div>
             </div>
@@ -614,7 +628,7 @@
         });
       }
 
-      // Realistic zero-layout-shift typing effect for "bioinformatics"
+      // typing effect for "bioinformatics"
       const targetEl = document.getElementById("typed-word");
       if (!targetEl) return;
 
