@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>julie-nguyen-portfolio — portfolio.json</title>
+  <style>
+    :root {
+      --bg-window: #1e1e1e;
+      --bg-sidebar: #252526;
+      --bg-tab-inactive: #2d2d2d;
+      --bg-tab-active: #1e1e1e;
+      --bg-card: #252526;
+      --bg-card-hover: #2a2d2e;
+      --border: #333333;
+      --text-main: #d4d4d4;
+      --text-muted: #858585;
+      --text-line-num: #6e7681;
+      --accent-blue: #569cd6;
+      --accent-teal: #4ec9b0;
+      --accent-yellow: #dcdcaa;
+      --accent-orange: #ce9178;
+      --accent-purple: #c586c0;
+      --accent-green: #6a9955;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background-color: #121212;
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .ide-window {
+      width: 100%;
+      max-width: 1280px;
+      background-color: var(--bg-window);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Title Bar */
+    .title-bar {
+      background-color: #323233;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: #cccccc;
+      user-select: none;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 600px;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 165px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 0.45rem 0;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .folder-title {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0.25rem 0.5rem;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      color: #cccccc;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /*
+    .folder-chevron {
+      display: inline-block;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    */
+
+    .file-list {
+      list-style: none;
+      margin-top: 0.2rem;
+    }
+
+    .file-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.5rem 0.3rem 0.85rem;
+      color: var(--text-main);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .file-list a:hover {
+      background-color: #2a2d2e;
+    }
+
+    .file-list a.active {
+      background-color: #37373d;
+      color: #ffffff;
+    }
+
+    .file-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .icon-home { color: var(--accent-blue); }
+    .icon-doc { color: var(--accent-yellow); }
+    .icon-email { color: var(--accent-teal); }
+
+    /* Editor Pane */
+    .editor-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .tabs-bar {
+      display: flex;
+      background-color: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      background-color: var(--bg-tab-inactive);
+      border-right: 1px solid var(--border);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .tab:hover {
+      color: var(--text-main);
+    }
+
+    .tab.active {
+      background-color: var(--bg-tab-active);
+      color: #ffffff;
+      border-top: 2px solid var(--accent-blue);
+    }
+
+    .breadcrumb {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid #2b2b2b;
+    }
+
+    /* Code Canvas & Continuous Gutter Numbering */
+    .editor-content {
+      padding: 1.35rem 1.25rem 2.25rem 0.75rem;
+      overflow-y: auto;
+    }
+
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1.15rem 1fr;
+      column-gap: 0.45rem;
+      row-gap: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .line-num {
+      color: var(--text-line-num);
+      text-align: right;
+      user-select: none;
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    .line-num.align-heading {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      height: 1.9575rem;
+      line-height: 1;
+      padding-top: 0;
+    }
+
+    .line-num.align-box {
+      line-height: 1;
+      padding-top: 0.2rem;
+    }
+
+    .line-num.section-top {
+      margin-top: 1.15rem;
+      padding-top: 1.3rem;
+      box-sizing: content-box;
+    }
+
+    .keyword {
+      color: var(--accent-blue);
+    }
+
+    h1.code-heading {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    /* Category Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      color: var(--accent-green);
+      font-style: italic;
+      margin-right: 0.25rem;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.28rem 0.75rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--bg-card-hover);
+      color: var(--text-main);
+      border-color: #4a4a4a;
+    }
+
+    .filter-btn.active {
+      background-color: #264f78;
+      color: #ffffff;
+      border-color: var(--accent-blue);
+    }
+
+    /* Clickable portfolio cards */
+    .clip-card {
+      display: block;
+      text-decoration: none;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-teal);
+      border-radius: 4px;
+      padding: 1.15rem 1.25rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .clip-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .clip-card.is-hidden {
+      display: none;
+    }
+
+    .line-num.is-hidden {
+      display: none;
+    }
+
+    .clip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .clip-tag {
+      color: var(--accent-purple);
+    }
+
+    .clip-meta {
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .clip-card h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      margin-bottom: 0.5rem;
+    }
+
+    .clip-card p {
+      font-size: 0.86rem;
+      color: #cccccc;
+      line-height: 1.65;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      font-size: 0.74rem;
+      color: var(--accent-orange);
+      background-color: #1e1e1e;
+      border: 1px solid #383838;
+      border-radius: 3px;
+      padding: 0.15rem 0.5rem;
+    }
+
+    @media (max-width: 720px) {
+      .workspace {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      body {
+        padding: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ide-window">
+    <!-- Top Window Title Bar -->
+    <div class="title-bar">
+      <div>julie-nguyen-portfolio</div>
+    </div>
+
+    <!-- Main IDE Workspace -->
+    <div class="workspace">
+      <!-- Static Left Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <button type="button" class="folder-title" id="folder-toggle" aria-expanded="true" title="Toggle Folder">
+          <span class="folder-chevron" aria-hidden="true">&#9662;</span>
+          <span>julie-nguyen</span>
+        </button>
+        <ul class="file-list">
+          <li>
+            <a href="index.html" class="nav-link" title="Open README.md (index.html)">
+              <svg class="file-icon icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5Z"></path>
+              </svg>
+              README.md
+            </a>
+          </li>
+          <li>
+            <a href="portfolio.html" class="nav-link active" title="Current file: portfolio.json">
+              <svg class="file-icon icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              portfolio.json
+            </a>
+          </li>
+          <li>
+            <a href="contact.html" class="nav-link" title="Open contact-me.txt (contact.html)">
+              <svg class="file-icon icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              contact-me.txt
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Editor Pane -->
+      <div class="editor-area">
+        <!-- Open Editor Tabs -->
+        <div class="tabs-bar">
+          <a href="index.html" class="tab nav-link" title="Open README.md (index.html)">
+            <svg class="file-icon icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5Z"></path>
+            </svg>
+            README.md
+          </a>
+          <a href="portfolio.html" class="tab nav-link active" title="Current file: portfolio.json">
+            <svg class="file-icon icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            portfolio.json
+          </a>
+          <a href="contact.html" class="tab nav-link" title="Open contact-me.txt (contact.html)">
+            <svg class="file-icon icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            contact-me.txt
+          </a>
+        </div>
+
+        <!-- Breadcrumb Trail -->
+        <div class="breadcrumb">
+          julie-nguyen &rsaquo; portfolio.json
+        </div>
+
+        <!-- Main Code Content -->
+        <main class="editor-content">
+          <div class="code-grid" id="code-grid">
+            <!-- Line 1: Heading -->
+            <!-- <div class="line-num align-heading" data-fixed-line="1">1</div> -->
+            <div class="line-num align-heading">1</div>
+            <div>
+              <h1 class="code-heading"><span class="keyword">#</span> Portfolio</h1>
+            </div>
+
+            <!-- Line 2: Category Filter Bar -->
+            <div class="line-num" data-fixed-line="2">2</div>
+            <div class="filter-bar" role="group" aria-label="Filter selected works by category">
+              <span class="filter-label">// filter:</span>
+              <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-btn" data-filter="blog" aria-pressed="false">blog</button>
+              <button type="button" class="filter-btn" data-filter="webinar" aria-pressed="false">webinar</button>
+            </div>
+
+            <!-- Line 3: 10x Genomics SpatialX Webinar Card -->
+            <div class="line-num align-box card-line-num" data-card-for="card-2">3</div>
+            <a class="clip-card" id="card-2" data-category="webinar" href="https://www.youtube.com/watch?v=7X5tyV51p7Q" target="_blank" rel="noopener noreferrer">
+              <div class="clip-header">
+                <span class="clip-tag">@BioTuring</span>
+                <span class="clip-meta">May 2026</span>
+              </div>
+              <h3>10x Genomics Atera &amp; Image Alignment on SpatialX</h3>
+              <p>
+                Complete walkthrough of the end-to-end workflow (including image co-registration) of Atera data on SpatialX.
+              </p>
+              <div class="tag-pills">
+                <span class="pill">"spatial transcriptomics"</span>
+                <span class="pill">"Atera"</span>
+                <span class="pill">"product demo"</span>
+              </div>
+            </a>
+
+            <!-- Line 4: Perturb-seq: Identifying Efficient Gene Knockdown by Comparing across 3 Perturbation Models -->
+            <div class="line-num align-box card-line-num" data-card-for="card-1">4</div>
+            <a class="clip-card" id="card-1" data-category="blog" href="https://www.youtube.com/watch?v=dtqo0Smd8oI" target="_blank" rel="noopener noreferrer">
+              <div class="clip-header">
+                <span class="clip-tag">@BioTuring</span>
+                <span class="clip-meta">Dec 2025</span>
+              </div>
+              <h3>Perturb-seq</h3>
+              <p>
+                Comparison across 3 computational perturbation models using BBrowserXPro.
+              </p>
+              <div class="tag-pills">
+                <span class="pill">"single-cell transcriptomics"</span>
+                <span class="pill">"perturb-seq"</span>
+                <span class="pill">"product demo"</span>
+              </div>
+            </a>
+
+            <!-- Line 5: BioTuring MetaReference Blog Post Card -->
+            <div class="line-num align-box card-line-num" data-card-for="card-1">5</div>
+            <a class="clip-card" id="card-1" data-category="blog" href="https://bioturing.com/blog/cell-type-prediction-via-metareference/" target="_blank" rel="noopener noreferrer">
+              <div class="clip-header">
+                <span class="clip-tag">@BioTuring</span>
+                <span class="clip-meta">Jul 2025</span>
+              </div>
+              <h3>Cell Type Prediction via MetaReference</h3>
+              <p>
+                A technical breakdown of an in-house cell type annotation tool called "MetaReference".
+              </p>
+              <div class="tag-pills">
+                <span class="pill">"single-cell transcriptomics"</span>
+                <span class="pill">"cell type annotation"</span>
+                <span class="pill">"technical blog"</span>
+              </div>
+            </a>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Category filter logic with dynamic gutter line renumbering
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".clip-card");
+
+      function applyFilter(selectedCategory) {
+        let nextLineNumber = 3;
+
+        cards.forEach((card) => {
+          const cardLineNum = document.querySelector(`.card-line-num[data-card-for="${card.id}"]`);
+          const matches = selectedCategory === "all" || card.dataset.category === selectedCategory;
+
+          if (matches) {
+            card.classList.remove("is-hidden");
+            if (cardLineNum) {
+              cardLineNum.classList.remove("is-hidden");
+              cardLineNum.textContent = String(nextLineNumber);
+            }
+            nextLineNumber++;
+          } else {
+            card.classList.add("is-hidden");
+            if (cardLineNum) {
+              cardLineNum.classList.add("is-hidden");
+            }
+          }
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+
+          applyFilter(btn.dataset.filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -77,7 +77,7 @@
       min-height: 600px;
     }
 
-    /* Narrow Sidebar (165px, no "Explorer" header) */
+    /* Left Sidebar */
     .sidebar {
       width: 165px;
       background-color: var(--bg-sidebar);
@@ -211,7 +211,7 @@
       border-bottom: 1px solid #2b2b2b;
     }
 
-    /* Code Canvas & Continuous Gutter Grid (1-8) */
+    /* Code Canvas & Continuous Gutter Numbering */
     .editor-content {
       padding: 1.35rem 1.25rem 2.25rem 0.75rem;
       overflow-y: auto;
@@ -372,6 +372,21 @@
       font-size: 0.86rem;
       color: #cccccc;
       line-height: 1.6;
+    }
+
+    .tag-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      font-size: 0.74rem;
+      color: var(--accent-orange);
+      background-color: #1e1e1e;
+      border: 1px solid #383838;
+      border-radius: 3px;
+      padding: 0.15rem 0.5rem;
     }
 
     /* Contact card */
@@ -558,39 +573,54 @@
             <div class="line-num align-box">5</div>
             <a class="clip-card" href="https://www.youtube.com/watch?v=7X5tyV51p7Q" target="_blank" rel="noopener noreferrer">
               <div class="clip-header">
-                <span class="clip-tag">@spatial // webinar</span>
-                <span class="clip-meta">BioTuring &bull; May 2026</span>
+                <span class="clip-tag">@BioTuring</span>
+                <span class="clip-meta">May 2026</span>
               </div>
               <h3>10x Genomics Atera &amp; Image Alignment on SpatialX</h3>
               <p>
                 Complete walkthrough of the end-to-end workflow (including image co-registration) for Atera data on SpatialX.
               </p>
+              <div class="tag-pills">
+                <span class="pill">"spatial transcriptomics"</span>
+                <span class="pill">"Atera"</span>
+                <span class="pill">"product demo"</span>
+              </div>
             </a>
 
             <!-- Line 6: Perturb-seq: Identifying Efficient Gene Knockdown by Comparing across 3 Perturbation Models -->
             <div class="line-num align-box">6</div>
             <a class="clip-card" href="https://www.youtube.com/watch?v=7X5tyV51p7Q" target="_blank" rel="noopener noreferrer">
               <div class="clip-header">
-                <span class="clip-tag">@single-cell // webinar</span>
-                <span class="clip-meta">BioTuring &bull; Dec 2026</span>
+                <span class="clip-tag">@BioTuring</span>
+                <span class="clip-meta">Dec 2026</span>
               </div>
               <h3>Perturb-seq</h3>
               <p>
-                Identifies efficient gene knockdown by comparing across 3 computational perturbation models.
+                Comparison across 3 computational perturbation models using BBrowserXPro.
               </p>
+              <div class="tag-pills">
+                <span class="pill">"single-cell transcriptomics"</span>
+                <span class="pill">"perturb-seq"</span>
+                <span class="pill">"product demo"</span>
+              </div>
             </a>
 
             <!-- Line 7: Cell Type Prediction via MetaReference -->
             <div class="line-num align-box">6</div>
             <a class="clip-card" href="https://bioturing.com/blog/cell-type-prediction-via-metareference/" target="_blank" rel="noopener noreferrer">
               <div class="clip-header">
-                <span class="clip-tag">@single-cell // blog</span>
-                <span class="clip-meta">BioTuring &bull; Jul 2025</span>
+                <span class="clip-tag">@BioTuring</span>
+                <span class="clip-meta">Jul 2025</span>
               </div>
               <h3>Cell Type Prediction via MetaReference</h3>
               <p>
                 A technical breakdown of an in-house cell-type annotation tool named "MetaReference".
               </p>
+              <div class="tag-pills">
+                <span class="pill">"single-cell transcriptomics"</span>
+                <span class="pill">"cell type annotation"</span>
+                <span class="pill">"technical blog"</span>
+              </div>
             </a>
 
 
