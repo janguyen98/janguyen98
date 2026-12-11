@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>julie-nguyen-portfolio — contact-me.txt</title>
+  <!-- 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  -->
+  <style>
+    :root {
+      --bg-window: #1e1e1e;
+      --bg-sidebar: #252526;
+      --bg-tab-inactive: #2d2d2d;
+      --bg-tab-active: #1e1e1e;
+      --bg-card: #252526;
+      --bg-card-hover: #2a2d2e;
+      --border: #333333;
+      --text-main: #d4d4d4;
+      --text-muted: #858585;
+      --text-line-num: #6e7681;
+      --accent-blue: #569cd6;
+      --accent-teal: #4ec9b0;
+      --accent-yellow: #dcdcaa;
+      --accent-orange: #ce9178;
+      --accent-purple: #c586c0;
+      --accent-green: #6a9955;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background-color: #121212;
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .ide-window {
+      width: 100%;
+      max-width: 1280px;
+      background-color: var(--bg-window);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Title Bar */
+    .title-bar {
+      background-color: #323233;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: #cccccc;
+      user-select: none;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 600px;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 165px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 0.45rem 0;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .folder-title {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0.25rem 0.5rem;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      color: #cccccc;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /*
+    .folder-chevron {
+      display: inline-block;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    */
+
+    .file-list {
+      list-style: none;
+      margin-top: 0.2rem;
+    }
+
+    .file-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.5rem 0.3rem 0.85rem;
+      color: var(--text-main);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .file-list a:hover {
+      background-color: #2a2d2e;
+    }
+
+    .file-list a.active {
+      background-color: #37373d;
+      color: #ffffff;
+    }
+
+    .file-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .icon-home { color: var(--accent-blue); }
+    .icon-doc { color: var(--accent-yellow); }
+    .icon-email { color: var(--accent-teal); }
+
+    /* Editor Pane */
+    .editor-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background-color: var(--bg-editor);
+    }
+
+    /* Top Editor Tabs Bar */
+    .tabs-bar {
+      display: flex;
+      background-color: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border-color);
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      background-color: var(--bg-tab-inactive);
+      border-right: 1px solid var(--border-color);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tab:hover {
+      color: var(--text-main);
+    }
+
+    .tab.active {
+      background-color: var(--bg-editor);
+      color: #ffffff;
+      border-top: 1px solid var(--accent-blue);
+    }
+
+    /* Breadcrumb Trail */
+    .breadcrumb {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid #2b2b2b;
+      background-color: var(--bg-editor);
+    }
+
+    /* Code Canvas & Continuous Gutter Numbering */
+    .editor-content {
+      padding: 1.35rem 1.25rem 2.25rem 0.75rem;
+      overflow-y: auto;
+    }
+
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1.15rem 1fr;
+      column-gap: 0.45rem;
+      row-gap: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .line-num {
+      color: var(--text-line-num);
+      text-align: right;
+      user-select: none;
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    .line-num.align-heading {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      height: 1.9575rem;
+      line-height: 1;
+      padding-top: 0;
+    }
+
+    .line-num.align-box {
+      line-height: 1;
+      padding-top: 0.15rem;
+    }
+
+    .line-num.section-top {
+      margin-top: 1.15rem;
+      padding-top: 1.3rem;
+      box-sizing: content-box;
+    }
+
+    .keyword {
+      color: var(--accent-blue);
+    }
+
+    .comment-text {
+      color: var(--accent-green);
+      font-style: italic;
+    }
+
+    .teal-accent {
+      color: var(--accent-teal);
+    }
+
+    .orange-accent {
+      color: var(--accent-orange);
+    }
+
+    h1.page-heading {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    h2.md-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .intro-text {
+      color: var(--text-main);
+      font-size: 0.88rem;
+      max-width: 74ch;
+      line-height: 1.7;
+    }
+
+    .section-label {
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--accent-green);
+      margin: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--border);
+      padding-top: 1.3rem;
+      margin-top: 1.15rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      margin: 0 0 0.25rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Profile Header & Headshot Frame */
+    .profile-intro-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .headshot-slot {
+      width: 92px;
+      height: 92px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-teal);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .headshot-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .headshot-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.35rem;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      line-height: 1.3;
+    }
+
+    .headshot-fallback svg {
+      width: 24px;
+      height: 24px;
+      color: var(--accent-teal);
+      margin-bottom: 0.3rem;
+    }
+
+    /* Contact Channels Card & Rows */
+    .channels-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-teal);
+      border-radius: 4px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid #323233;
+    }
+
+    .channel-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .channel-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+    }
+
+    .channel-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      color: #9cdcfe;
+      flex-shrink: 0;
+    }
+    .channel-icon-badge svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .channel-link {
+      color: var(--accent-orange);
+      text-decoration: none;
+      word-break: break-all;
+      transition: color 0.15s ease;
+    }
+
+    .channel-link:hover {
+      color: var(--accent-teal);
+      text-decoration: underline;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-secondary {
+      font-family: inherit;
+      font-size: 0.76rem;
+      background-color: var(--bg-editor);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 0.32rem 0.7rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-secondary.copied {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    /* Services List Card */
+    .services-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .service-item {
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid #323233;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .service-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .service-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .service-bullet {
+      color: var(--accent-orange);
+      font-weight: 700;
+    }
+
+    .service-desc {
+      font-size: 0.82rem;
+      color: var(--text-main);
+      padding-left: 1.05rem;
+      line-height: 1.55;
+    }
+
+    /* Hide Left Sidebar Completely When Browser Width Is 720px or Less */
+    @media (max-width: 720px) {
+      .workspace {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .editor-content {
+        padding: 1.1rem 0.85rem 2rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ide-window">
+    <!-- Top Window Title Bar -->
+    <div class="title-bar">
+      <div>julie-nguyen-portfolio</div>
+    </div>
+
+    <!-- Main IDE Workspace -->
+    <div class="workspace">
+      <!-- Static Left Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <button type="button" class="folder-title" id="folder-toggle" aria-expanded="true" title="Toggle Folder">
+          <span class="folder-chevron">&#9662;</span>
+          <span>julie-nguyen</span>
+        </button>
+        <ul class="file-list">
+          <li>
+            <a href="index.html" class="nav-link" title="Open README.md (index.html)">
+              <svg class="file-icon icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5Z"></path>
+              </svg>
+              README.md
+            </a>
+          </li>
+          <li>
+            <a href="portfolio.html" class="nav-link" title="Open portfolio.json (portfolio.html)">
+              <svg class="file-icon icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              portfolio.json
+            </a>
+          </li>
+          <li>
+            <a href="contact.html" class="nav-link active" title="Current file: contact-me.txt">
+              <svg class="file-icon icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              contact-me.txt
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Editor Pane -->
+      <div class="editor-area">
+        <!-- Open Editor Tabs -->
+        <div class="tabs-bar">
+          <a href="index.html" class="tab nav-link" title="Open README.md (index.html)">
+            <svg class="file-icon icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5Z"></path>
+            </svg>
+            README.md
+          </a>
+          <a href="portfolio.html" class="tab nav-link" title="Open portfolio.json (portfolio.html)">
+            <svg class="file-icon icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            portfolio.json
+          </a>
+          <a href="contact.html" class="tab nav-link active" title="Current file: contact-me.txt">
+            <svg class="file-icon icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            contact-me.txt
+          </a>
+        </div>
+
+        <!-- Breadcrumb Trail -->
+        <div class="breadcrumb">
+          julie-nguyen &rsaquo; contact-me.txt
+        </div>
+
+        <!-- Main Code Content -->
+        <main class="editor-content">
+          <div class="code-grid" id="code-grid">
+            <!-- Line 1: Heading -->
+            <div class="line-num align-heading">1</div>
+            <div>
+              <h1 class="page-heading"><span class="keyword">#</span> Contact Me</h1>
+            </div>
+
+            <!-- Line 2: Headshot Slot (Left, Aligned to Gutter 2) & Intro Note (Right) -->
+            <div class="line-num align-box">2</div>
+            <div class="profile-intro-row">
+              <!-- Replace "headshot.jpg" below with your actual headshot filename/path -->
+              <div class="headshot-slot" title="Insert headshot image (headshot.jpg)">
+                <img
+                  src="headshot.jpg"
+                  alt="Julie Nguyen headshot"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="headshot-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  <span>headshot.jpg</span>
+                </div>
+              </div>
+              <p class="intro-text">
+                <span class="teal-accent">I'm currently open to projects!</span> Let's work together.
+              </p>
+            </div>
+
+            <!-- Line 3: Direct Contact Channels Box -->
+            <div class="line-num align-box">3</div>
+            <section class="channels-box" aria-label="Direct contact channels">
+              <!-- Email Row -->
+              <div class="channel-row">
+                <div class="channel-info">
+                  <span class="channel-icon-badge" title="Email" aria-label="Email">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                  </span>
+                  <a href="mailto:annjulienguyen@gmail.com" class="channel-link" id="email-link">annjulienguyen@gmail.com</a>
+                </div>
+                <div class="action-group">
+                  <!-- 
+                  <button type="button" class="btn-secondary" id="copy-email-btn" data-email="julie@bioinformaticswriter.com" aria-label="Copy email address to clipboard">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>Copy email</span>
+                  </button>
+                  -->
+                </div>
+              </div>
+
+              <!-- LinkedIn Row -->
+              <div class="channel-row">
+                <div class="channel-info">
+                  <span class="channel-icon-badge" title="LinkedIn" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                      <rect x="2" y="9" width="4" height="12"></rect>
+                      <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                  </span>
+                  <a href="https://www.linkedin.com/in/julie-nguyen-060" target="_blank" rel="noopener noreferrer" class="channel-link">linkedin.com/in/julie-nguyen-060</a>
+                </div>
+              </div>
+
+              <!-- GitHub Row -->
+              <div class="channel-row">
+                <div class="channel-info">
+                  <span class="channel-icon-badge" title="GitHub" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                      <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                    </svg>
+                  </span>
+                  <a href="https://janguyen98.github.io/janguyen98/" target="_blank" rel="noopener noreferrer" class="channel-link">janguyen98.github.io/janguyen98/</a>
+                </div>
+              </div>
+            </section>
+
+            <!-- Line 4: My Services Heading -->
+            <div class="line-num align-heading">4</div>
+            <div class="section-divider">
+              <h2 class="section-title">
+                <span class="keyword">#</span> My Services
+              </h2>
+            </div>
+
+            <!-- Line 5: My Services Box -->
+            <div class="line-num align-box">5</div>
+            <section class="channels-box" aria-label="Freelance science writing services">
+              <ul class="services-list">
+                <li class="service-item">
+                  <div class="service-title">
+                    <span class="service-bullet">&gt;</span>
+                    <span>technical_blogs &amp; white_papers</span>
+                  </div>
+                  <p class="service-desc">
+                    I've written technical blogs breaking down bioinformatics approaches in the single-cell and spatial omics fields.
+                    I've also collaborated on white papers that published methodologies in epigenomics analysis, drawing from my own experience in epigenetic analysis. 
+                  </p>
+                </li>
+                <li class="service-item">
+                  <div class="service-title">
+                    <span class="service-bullet">&gt;</span>
+                    <span>product_tutorials &amp; workflow_guides</span>
+                  </div>
+                  <p class="service-desc">
+                    I have extensive experience writing and video-producing software documentation, best-practices guides, and analysis walkthroughs to help with user adoption.
+                  </p>
+                </li>
+                <li class="service-item">
+                  <div class="service-title">
+                    <span class="service-bullet">&gt;</span>
+                    <span>other_science_writing & editing</span>
+                  </div>
+                  <p class="service-desc">
+                    I'm open to collaborating on all things science communications!
+                  </p>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const recipientEmail = "julie@bioinformaticswriter.com";
+
+      // Reliable clipboard helper compatible with standard browsers and sandboxed iframes
+      function copyTextToClipboard(text) {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        let succeeded = false;
+        try {
+          succeeded = document.execCommand("copy");
+        } catch (err) {
+          succeeded = false;
+        }
+        document.body.removeChild(tempInput);
+        return succeeded;
+      }
+
+      // One-Click "Copy email" button with visual "Copied!" feedback
+      const copyEmailBtn = document.getElementById("copy-email-btn");
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", () => {
+          const email = copyEmailBtn.dataset.email || recipientEmail;
+          const ok = copyTextToClipboard(email);
+          if (ok) {
+            copyEmailBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Copied!</span>';
+            copyEmailBtn.classList.add("copied");
+            setTimeout(() => {
+              copyEmailBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Copy email</span>';
+              copyEmailBtn.classList.remove("copied");
+            }, 2000);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
